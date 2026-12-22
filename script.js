@@ -143,11 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let mouseWind = 0;
     let targetWind = 0;
 
-    const onResize = () => {
+    window.addEventListener('resize', () => {
       width = snowCanvas.width = window.innerWidth;
       height = snowCanvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', onResize, { passive: true });
+    }, { passive: true });
 
     if (isFinePointer) {
       window.addEventListener('mousemove', e => {
@@ -157,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const flakeCount = width < 768 ? 45 : 85;
     const flakes = Array.from({ length: flakeCount }, () => {
-      const depth = Math.random(); // 0 = far, 1 = close
+      const depth = Math.random();
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -239,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     heroTitle.classList.add('is-split');
   }
 
-  // ── Cursor-Tracking Card Spotlight ──────────────────────
+  // ── Cursor-Tracking Card Spotlight & 3D Tilt ────────────
   if (isFinePointer && !reducedMotion) {
     const spotlightCards = document.querySelectorAll(
       '.feat-card, .price-card, .testi-card, .card-visual, .contact-form'
@@ -256,7 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // ── 3D Perspective Tilt on Hero Dashboard Card ────────
     const heroCard = document.querySelector('.card-visual');
     if (heroCard) {
       heroCard.addEventListener('mousemove', e => {
