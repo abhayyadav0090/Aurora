@@ -1,5 +1,5 @@
 /* ============================================================
-   AURORA — Luxury Editorial Theme
+   AURORA — Luxury Editorial Theme + Winter Ice & Motion
    Aesthetic: Dark premium / editorial / cinematic
    Fonts: Playfair Display (display) + DM Sans (body)
    ============================================================ */
@@ -22,6 +22,8 @@
   --iris:     #7b65f4;
   --cyan:     #37d9c4;
   --rose:     #e8637a;
+  --ice:      #a5e8ff;
+  --ice-glow: rgba(165, 232, 255, 0.16);
 
   --accent:   var(--gold);
   --radius:   16px;
@@ -49,6 +51,52 @@ body {
 a { color: inherit; text-decoration: none }
 img { display: block; max-width: 100% }
 
+/* ── Scroll Progress Hairline ────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--ice), var(--cyan));
+  z-index: 10000;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(165, 232, 255, 0.45);
+}
+
+/* ── Winter Snow Canvas & Frost Vignette ─────────────────── */
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.winter-active #snowCanvas {
+  opacity: 1;
+}
+
+.frost-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(165, 232, 255, 0.08), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(165, 232, 255, 0.07), transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(55, 217, 196, 0.05), transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(165, 232, 255, 0.06), transparent 32%);
+  box-shadow: inset 0 0 90px rgba(165, 232, 255, 0.06);
+}
+body.winter-active .frost-vignette {
+  opacity: 1;
+}
+
 /* ── Custom Cursor ───────────────────────────────────────── */
 .cursor-dot, .cursor-ring {
   position: fixed;
@@ -67,7 +115,11 @@ img { display: block; max-width: 100% }
   width: 36px; height: 36px;
   border: 1.5px solid rgba(201,168,76,0.5);
   border-radius: 50%;
-  transition: width .22s var(--ease), height .22s var(--ease), border-color .22s;
+  transition: width .22s var(--ease), height .22s var(--ease), border-color .22s, box-shadow .22s;
+}
+body.winter-active .cursor-ring {
+  border-color: rgba(165, 232, 255, 0.55);
+  box-shadow: 0 0 18px rgba(165, 232, 255, 0.2);
 }
 body:has(.btn:hover) .cursor-ring,
 body:has(a:hover) .cursor-ring {
@@ -107,6 +159,10 @@ body::before {
 .glow-layer:nth-child(1) { width: 500px; height: 500px; background: var(--iris); top: -80px; left: -100px; animation-duration: 20s }
 .glow-layer:nth-child(2) { width: 400px; height: 400px; background: var(--cyan); bottom: 30%; right: -80px; animation-duration: 25s; animation-delay: -8s }
 .glow-layer:nth-child(3) { width: 350px; height: 350px; background: var(--gold); top: 60%; left: 40%; animation-duration: 30s; animation-delay: -14s; opacity: .07 }
+
+body.winter-active .glow-layer:nth-child(1) { background: #4ea8de; }
+body.winter-active .glow-layer:nth-child(3) { background: var(--ice); opacity: .09; }
+
 @keyframes drift {
   from { transform: translate(0,0) rotate(0deg) }
   to   { transform: translate(30px, 40px) rotate(12deg) }
@@ -124,10 +180,17 @@ body::before {
   border-bottom: 1px solid var(--border);
   transition: background .3s;
 }
+.site-header.scrolled {
+  background: rgba(8, 12, 20, 0.92);
+}
 .header-inner {
   display: flex; align-items: center;
   justify-content: space-between;
   padding: 20px 0;
+  transition: padding .28s ease;
+}
+.site-header.scrolled .header-inner {
+  padding: 12px 0;
 }
 .brand {
   font-family: 'Playfair Display', serif;
@@ -164,8 +227,10 @@ body::before {
   background: var(--gold);
   transition: transform .2s var(--ease);
 }
-.nav-link:hover { color: var(--text) }
-.nav-link:hover::after { transform: translateX(-50%) scaleX(1) }
+.nav-link:hover,
+.nav-link.active { color: var(--text) }
+.nav-link:hover::after,
+.nav-link.active::after { transform: translateX(-50%) scaleX(1) }
 .header-actions { display: flex; gap: 10px; align-items: center }
 
 /* ── Buttons ─────────────────────────────────────────────── */
@@ -190,6 +255,11 @@ body::before {
 .btn:hover::after { opacity: 1 }
 .btn:hover { transform: translateY(-2px) }
 .btn:active { transform: translateY(0) }
+
+.btn.primary,
+.btn.outline {
+  transition: transform .25s var(--ease), box-shadow .2s, border-color .2s, color .2s;
+}
 
 .btn.primary {
   background: linear-gradient(135deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
@@ -219,6 +289,12 @@ body::before {
   padding: 8px 14px;
 }
 .btn.ghost:hover { color: var(--text); border-color: var(--border-2) }
+
+#winterToggle.active {
+  border-color: rgba(165, 232, 255, 0.35);
+  color: var(--ice);
+  background: rgba(165, 232, 255, 0.07);
+}
 
 .btn.burger {
   display: none;
@@ -286,6 +362,32 @@ body::before {
   color: transparent;
   -webkit-text-stroke: 1px rgba(201,168,76,.7);
 }
+.title.is-split {
+  opacity: 1;
+  animation: none;
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.08em 0.08em;
+  margin: 0 -0.08em -0.08em;
+}
+.word-mask .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%);
+  filter: blur(8px);
+  animation: wordReveal 0.85s var(--ease) forwards;
+}
+@keyframes wordReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 .lead {
   color: var(--muted);
   font-size: 17px;
@@ -325,6 +427,7 @@ body::before {
 
 /* ── Hero Visual / Terminal Card ─────────────────────────── */
 .hero-visual {
+  perspective: 1100px;
   opacity: 0;
   animation: fadeIn .9s .4s var(--ease) both;
 }
@@ -335,6 +438,8 @@ body::before {
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s;
   box-shadow:
     0 40px 80px rgba(0,0,0,.6),
     0 0 0 1px rgba(255,255,255,.04) inset,
@@ -557,6 +662,11 @@ body::before {
   border-bottom: 1px solid var(--border);
   padding: 14px 0;
   background: rgba(0,0,0,.2);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
 }
 .marquee-track {
   display: flex; gap: 0;
@@ -617,6 +727,7 @@ body::before {
   letter-spacing: .12em;
   padding: 5px 34px;
   transform: rotate(45deg);
+  z-index: 3;
 }
 .price-tier {
   font-family: 'DM Mono', monospace;
@@ -677,6 +788,7 @@ body::before {
   border-radius: 18px;
   padding: 26px;
   position: relative;
+  overflow: hidden;
 }
 .testi-card::before {
   content: '\201C';
@@ -753,6 +865,8 @@ body::before {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 32px;
+  position: relative;
+  overflow: hidden;
 }
 .form-group {
   display: flex; flex-direction: column; gap: 6px;
@@ -788,252 +902,6 @@ body::before {
 .form-status {
   font-size: 13px; font-weight: 500;
   font-family: 'DM Mono', monospace;
-}
-
-/* ── Footer ──────────────────────────────────────────────── */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 0;
-}
-.footer-inner {
-  display: flex; align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap; gap: 16px;
-}
-.footer-brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px; font-weight: 700;
-}
-.footer-copy {
-  font-size: 13px; color: var(--muted);
-}
-.socials { display: flex; gap: 20px }
-.socials a {
-  font-size: 12px; letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  transition: color .18s;
-}
-.socials a:hover { color: var(--gold) }
-
-/* ── Scroll-reveal ───────────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-delay-1 { transition-delay: .1s }
-.reveal-delay-2 { transition-delay: .2s }
-.reveal-delay-3 { transition-delay: .3s }
-.reveal-delay-4 { transition-delay: .4s }
-
-/* ── Light mode ──────────────────────────────────────────── */
-body.light {
-  --bg: #f7f4ef;
-  --surface: #f0ece4;
-  --card: #ffffff;
-  --border: rgba(0,0,0,.07);
-  --border-2: rgba(0,0,0,.12);
-  --text: #15100a;
-  --muted: #6b6059;
-  --faint: rgba(0,0,0,.02);
-  background: linear-gradient(180deg, #f7f4ef, #ede8df);
-}
-body.light .site-header {
-  background: rgba(247,244,239,.85);
-  border-bottom-color: rgba(0,0,0,.06);
-}
-body.light .card-visual { box-shadow: 0 20px 60px rgba(0,0,0,.12) }
-body.light .glow-layer   { opacity: .07 }
-body.light body::before  { opacity: .025 }
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .hero-grid    { grid-template-columns: 1fr; gap: 40px }
-  .contact-grid { grid-template-columns: 1fr }
-  .testi-grid   { grid-template-columns: 1fr 1fr }
-  .features-grid{ grid-template-columns: 1fr 1fr }
-}
-@media (max-width: 768px) {
-  .container    { padding: 0 20px }
-  .hero         { padding: 60px 0 60px }
-  .nav          { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px; gap: 2px; z-index: 50 }
-  .nav.open     { display: flex }
-  .btn.burger   { display: inline-flex }
-  .site-header  { position: relative }
-  .header-inner { flex-wrap: wrap; position: relative }
-  .pricing-grid { grid-template-columns: 1fr }
-  .testi-grid   { grid-template-columns: 1fr }
-  .features-grid{ grid-template-columns: 1fr }
-  .price-card.featured { transform: none }
-  .cursor-dot, .cursor-ring { display: none }
-  .cta-row { flex-direction: column; align-items: flex-start }
-  .stats { gap: 16px; flex-wrap: wrap }
-}
-
-/* Desktop mode on phones — nav must be accessible */
-@media (min-width: 769px) and (pointer: coarse) {
-  /* Touch device in desktop mode: show normal nav, restore cursor */
-  body { cursor: auto !important }
-  .cursor-dot, .cursor-ring { display: none !important }
-  .btn.burger { display: none }
-  .nav { display: flex !important }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important }
-  /* Make sure hidden elements become visible when animations are disabled */
-  .eyebrow, .title, .lead, .cta-row, .stats, .hero-visual { opacity: 1 !important; transform: none !important }
-}
-
-
-
-/* ============================================================
-   WINTER ICE & TRENDING MOTION UPGRADE
-   ============================================================ */
-
-:root {
-  --ice: #a5e8ff;
-  --ice-glow: rgba(165, 232, 255, 0.16);
-}
-
-/* ── Scroll Progress Hairline ────────────────────────────── */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--gold), var(--ice), var(--cyan));
-  z-index: 10000;
-  pointer-events: none;
-  box-shadow: 0 0 10px rgba(165, 232, 255, 0.45);
-}
-
-/* ── Winter Snow Canvas & Frost Vignette ─────────────────── */
-#snowCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9998; /* Just beneath custom cursor (9999) */
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-body.winter-active #snowCanvas {
-  opacity: 1;
-}
-
-.frost-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  background:
-    radial-gradient(circle at 0% 0%, rgba(165, 232, 255, 0.08), transparent 34%),
-    radial-gradient(circle at 100% 0%, rgba(165, 232, 255, 0.07), transparent 32%),
-    radial-gradient(circle at 100% 100%, rgba(55, 217, 196, 0.05), transparent 34%),
-    radial-gradient(circle at 0% 100%, rgba(165, 232, 255, 0.06), transparent 32%);
-  box-shadow: inset 0 0 90px rgba(165, 232, 255, 0.06);
-}
-body.winter-active .frost-vignette {
-  opacity: 1;
-}
-body.light.winter-active .frost-vignette {
-  background:
-    radial-gradient(circle at 0% 0%, rgba(120, 190, 235, 0.14), transparent 35%),
-    radial-gradient(circle at 100% 100%, rgba(120, 190, 235, 0.12), transparent 35%);
-  box-shadow: inset 0 0 70px rgba(140, 200, 240, 0.12);
-}
-
-/* Frost Toggle Active State */
-#winterToggle.active {
-  border-color: rgba(165, 232, 255, 0.35);
-  color: var(--ice);
-  background: rgba(165, 232, 255, 0.07);
-}
-body.light #winterToggle.active {
-  border-color: rgba(56, 130, 185, 0.35);
-  color: #1e6091;
-  background: rgba(120, 190, 235, 0.14);
-}
-
-/* Winter Ambient Glow Shift & Cursor Halo */
-body.winter-active .glow-layer:nth-child(1) { background: #4ea8de; }
-body.winter-active .glow-layer:nth-child(3) { background: var(--ice); opacity: 0.09; }
-body.winter-active .cursor-ring {
-  border-color: rgba(165, 232, 255, 0.55);
-  box-shadow: 0 0 18px rgba(165, 232, 255, 0.2);
-}
-
-/* ── Frosted Ice Glassmorphism on Cards ──────────────────── */
-body.winter-active .card-visual,
-body.winter-active .feat-card,
-body.winter-active .price-card,
-body.winter-active .testi-card,
-body.winter-active .contact-form {
-  background: rgba(15, 23, 36, 0.62);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border-color: rgba(165, 232, 255, 0.14);
-  box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(210, 240, 255, 0.18);
-}
-
-body.winter-active .price-card.featured {
-  background: linear-gradient(
-    160deg,
-    rgba(165, 232, 255, 0.08) 0%,
-    rgba(201, 168, 76, 0.07) 45%,
-    rgba(15, 23, 36, 0.68) 100%
-  );
-  border-color: rgba(165, 232, 255, 0.28);
-}
-.price-card.featured::before {
-  z-index: 3;
-}
-
-body.light.winter-active .card-visual,
-body.light.winter-active .feat-card,
-body.light.winter-active .price-card,
-body.light.winter-active .testi-card,
-body.light.winter-active .contact-form {
-  background: rgba(255, 255, 255, 0.66);
-  border-color: rgba(120, 185, 230, 0.28);
-  box-shadow:
-    0 20px 50px rgba(30, 75, 115, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-/* ── Sticky Header Scrolled Fix (Dark + Light Safe) ──────── */
-.site-header.scrolled {
-  background: rgba(8, 12, 20, 0.92);
-}
-body.light .site-header.scrolled {
-  background: rgba(247, 244, 239, 0.92);
-}
-.site-header .header-inner {
-  transition: padding 0.28s ease;
-}
-.site-header.scrolled .header-inner {
-  padding: 12px 0;
-}
-
-/* Scroll-spy active nav link */
-.nav-link.active {
-  color: var(--text);
-}
-.nav-link.active::after {
-  transform: translateX(-50%) scaleX(1);
 }
 
 /* ── Cursor-Tracking Spotlight Glow on Cards ─────────────── */
@@ -1080,7 +948,6 @@ body.winter-active .contact-form::after {
   );
 }
 
-/* Ensure card contents stay above spotlight layer */
 .price-card > *,
 .testi-card > *,
 .card-visual > *,
@@ -1089,87 +956,169 @@ body.winter-active .contact-form::after {
   z-index: 1;
 }
 
-/* ── 3D Tilt on Hero Card ────────────────────────────────── */
-.hero-visual {
-  perspective: 1100px;
-}
-.card-visual {
-  transform-style: preserve-3d;
-  transition: transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s;
+/* ── Frosted Ice Glassmorphism on Cards (Winter Mode) ────── */
+body.winter-active .card-visual,
+body.winter-active .feat-card,
+body.winter-active .price-card,
+body.winter-active .testi-card,
+body.winter-active .contact-form {
+  background: rgba(15, 23, 36, 0.62);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-color: rgba(165, 232, 255, 0.14);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(210, 240, 255, 0.18);
 }
 
-/* ── Kinetic Blur-to-Sharp Reveals ───────────────────────── */
+body.winter-active .price-card.featured {
+  background: linear-gradient(
+    160deg,
+    rgba(165, 232, 255, 0.08) 0%,
+    rgba(201, 168, 76, 0.07) 45%,
+    rgba(15, 23, 36, 0.68) 100%
+  );
+  border-color: rgba(165, 232, 255, 0.28);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+}
+.footer-inner {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+}
+.footer-copy {
+  font-size: 13px; color: var(--muted);
+}
+.socials { display: flex; gap: 20px }
+.socials a {
+  font-size: 12px; letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  transition: color .18s;
+}
+.socials a:hover { color: var(--gold) }
+
+/* ── Scroll-reveal (Blur-to-Sharp) ───────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(24px) scale(0.985);
   filter: blur(8px);
   transition:
-    opacity 0.75s var(--ease),
-    transform 0.75s var(--ease),
-    filter 0.75s var(--ease);
+    opacity .75s var(--ease),
+    transform .75s var(--ease),
+    filter .75s var(--ease);
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0) scale(1);
   filter: blur(0);
 }
+.reveal-delay-1 { transition-delay: .1s }
+.reveal-delay-2 { transition-delay: .2s }
+.reveal-delay-3 { transition-delay: .3s }
+.reveal-delay-4 { transition-delay: .4s }
 
-/* Split-word kinetic hero title */
-.title.is-split {
-  opacity: 1;
-  animation: none;
+/* ── Light mode ──────────────────────────────────────────── */
+body.light {
+  --bg: #f7f4ef;
+  --surface: #f0ece4;
+  --card: #ffffff;
+  --border: rgba(0,0,0,.07);
+  --border-2: rgba(0,0,0,.12);
+  --text: #15100a;
+  --muted: #6b6059;
+  --faint: rgba(0,0,0,.02);
+  background: linear-gradient(180deg, #f7f4ef, #ede8df);
 }
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+body.light .site-header {
+  background: rgba(247,244,239,.85);
+  border-bottom-color: rgba(0,0,0,.06);
 }
-.word-mask .word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(105%);
-  filter: blur(8px);
-  animation: wordReveal 0.85s var(--ease) forwards;
+body.light .site-header.scrolled {
+  background: rgba(247, 244, 239, 0.92);
 }
-@keyframes wordReveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+body.light .card-visual { box-shadow: 0 20px 60px rgba(0,0,0,.12) }
+body.light .glow-layer   { opacity: .07 }
+body.light::before       { opacity: .025 }
+
+body.light #winterToggle.active {
+  border-color: rgba(56, 130, 185, 0.35);
+  color: #1e6091;
+  background: rgba(120, 190, 235, 0.14);
+}
+body.light.winter-active .frost-vignette {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(120, 190, 235, 0.14), transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(120, 190, 235, 0.12), transparent 35%);
+  box-shadow: inset 0 0 70px rgba(140, 200, 240, 0.12);
+}
+body.light.winter-active .card-visual,
+body.light.winter-active .feat-card,
+body.light.winter-active .price-card,
+body.light.winter-active .testi-card,
+body.light.winter-active .contact-form {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(120, 185, 230, 0.28);
+  box-shadow:
+    0 20px 50px rgba(30, 75, 115, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* ── Masked Smooth Marquee ───────────────────────────────── */
-.marquee-strip {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-grid    { grid-template-columns: 1fr; gap: 40px }
+  .contact-grid { grid-template-columns: 1fr }
+  .testi-grid   { grid-template-columns: 1fr 1fr }
+  .features-grid{ grid-template-columns: 1fr 1fr }
 }
-.marquee-strip:hover .marquee-track {
-  animation-play-state: paused;
+@media (max-width: 768px) {
+  .container    { padding: 0 20px }
+  .hero         { padding: 60px 0 60px }
+  .nav          { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px; gap: 2px; z-index: 50 }
+  .nav.open     { display: flex }
+  .btn.burger   { display: inline-flex }
+  .site-header  { position: relative }
+  .header-inner { flex-wrap: wrap; position: relative }
+  .pricing-grid { grid-template-columns: 1fr }
+  .testi-grid   { grid-template-columns: 1fr }
+  .features-grid{ grid-template-columns: 1fr }
+  .price-card.featured { transform: none }
+  .cursor-dot, .cursor-ring { display: none }
+  .cta-row { flex-direction: column; align-items: flex-start }
+  .stats { gap: 16px; flex-wrap: wrap }
 }
-
-/* ── Magnetic Button Transition ──────────────────────────── */
-.btn.primary,
-.btn.outline {
-  transition: transform 0.25s var(--ease), box-shadow 0.2s, border-color 0.2s, color 0.2s;
-}
-
-/* ── Mobile Header Fit ───────────────────────────────────── */
 @media (max-width: 480px) {
   .header-actions { gap: 6px; }
   .btn.ghost { padding: 7px 10px; font-size: 11px; }
 }
 
+/* Desktop mode on phones — nav must be accessible */
+@media (min-width: 769px) and (pointer: coarse) {
+  body { cursor: auto !important }
+  .cursor-dot, .cursor-ring { display: none !important }
+  .btn.burger { display: none }
+  .nav { display: flex !important }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
   #snowCanvas,
   .frost-vignette,
   .scroll-progress {
     display: none !important;
   }
-  .reveal,
-  .word-mask .word {
+  .eyebrow, .title, .lead, .cta-row, .stats, .hero-visual,
+  .reveal, .word-mask .word {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
