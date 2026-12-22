@@ -12,6 +12,14 @@
 </head>
 <body>
 
+  <body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Winter snowfall & frost vignette -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="frost-vignette" aria-hidden="true"></div>
+
   <!-- Custom cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -35,6 +43,7 @@
         <a href="#contact"      class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
+        <button id="winterToggle" class="btn ghost active" aria-pressed="true" title="Toggle Winter Effect">❄ Frost</button>
         <button id="themeToggle" class="btn ghost">☀ Light</button>
         <button id="menuToggle" class="btn burger" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
