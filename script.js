@@ -154,17 +154,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
 
-    const flakeCount = width < 768 ? 45 : 85;
+    const flakeCount = width < 768 ? 75 : 120;
     const flakes = Array.from({ length: flakeCount }, () => {
       const depth = Math.random();
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: depth * 2.4 + 0.9,
-        speedY: depth * 0.85 + 0.35,
-        drift: (Math.random() - 0.5) * 0.35,
+        r: depth * 2.8 + 1.15,
+        speedY: depth * 1.15 + 0.5,
+        drift: (Math.random() - 0.5) * 0.45,
         phase: Math.random() * Math.PI * 2,
-        opacity: depth * 0.45 + 0.22
+        opacity: depth * 0.52 + 0.3
       };
     });
 

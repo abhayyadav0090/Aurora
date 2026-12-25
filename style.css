@@ -193,12 +193,18 @@ body.winter-active .glow-layer:nth-child(3) { background: var(--ice); opacity: .
   padding: 12px 0;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: 'Playfair Display', serif;
   font-weight: 700;
   font-size: 22px;
   letter-spacing: .02em;
   color: var(--text);
   position: relative;
+}
+.brand-mark {
+  flex-shrink: 0;
 }
 .brand::after {
   content: '';
